@@ -1,0 +1,8 @@
+{
+  "name": "shopify-stripe-backend",
+  "private": true,
+  "type": "commonjs",
+  "dependencies": {
+    "stripe": "^16.0.0"
+  }
+}
