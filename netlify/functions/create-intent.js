@@ -1,3 +1,4 @@
+/*
 // netlify/functions/create-intent.js
 const Stripe = require("stripe");
 const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
@@ -64,3 +65,45 @@ exports.handler = async function (event) {
     return { statusCode: 500, body: JSON.stringify({ error: "Unable to create PaymentIntent" }) };
   }
 };
+*/
+
+// netlify/functions/create-intent.js
+
+const Stripe = require("stripe");
+const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
+
+exports.handler = async (event) => {
+  try {
+    if (event.httpMethod !== "POST") {
+      return {
+        statusCode: 405,
+        body: JSON.stringify({ error: "Method Not Allowed" }),
+      };
+    }
+
+    const data = JSON.parse(event.body);
+
+    // Example: compute amount based on `lines` or set a placeholder
+    const amount = 2000; // $20.00 for testing
+
+    const paymentIntent = await stripe.paymentIntents.create({
+      amount,
+      currency: "usd",
+      metadata: {
+        cartToken: data.cartToken || "no-cart",
+      },
+    });
+
+    return {
+      statusCode: 200,
+      body: JSON.stringify({ clientSecret: paymentIntent.client_secret }),
+    };
+  } catch (err) {
+    console.error("Stripe error:", err);
+    return {
+      statusCode: 500,
+      body: JSON.stringify({ error: err.message }),
+    };
+  }
+};
+
