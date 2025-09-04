@@ -49,8 +49,10 @@ exports.handler = async (event) => {
 
     return {
       statusCode: 200,
-      headers,
-      body: JSON.stringify({ clientSecret: paymentIntent.client_secret }),
+      body: JSON.stringify({
+        clientSecret: paymentIntent.client_secret,
+        publishableKey: process.env.STRIPE_PUBLISHABLE_KEY,
+      }),
     };
   } catch (error) {
     console.error('❌ Error creating PaymentIntent:', error);
